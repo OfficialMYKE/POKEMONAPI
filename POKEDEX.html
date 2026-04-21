@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POKEDEX</title>
+  </head>
+  <body>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        text-align: center;
+        padding: 20px;
+        background-color: #ffcb05;
+      }
+      #box {
+        padding: 20px;
+        display: inline-block;
+      }
+      input {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: none;
+        background-color: #3b4cca;
+        color: white;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #2a3a8c;
+      }
+      #contenedor {
+        background-color: #ffffff;
+        border-radius: 15px;
+        padding: 32px 24px;
+        margin-top: 20px;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        width: 300px;
+        box-shadow: 0 10px 25px rgb(166, 161, 131);
+        font-family: "Arial", sans-serif;
+        justify-content: flex-start;
+        min-height: 500px;
+        max-height: 500px;
+      }
+      #fotopokemon {
+        display: block;
+        width: 140px;
+        height: 140px;
+        object-fit: contain;
+        margin-bottom: 16px;
+        align-items: center;
+      }
+      #nombre {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        color: #1f2937;
+        text-transform: uppercase;
+      }
+      #id {
+        margin: 4px 0 24px 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #6b7280;
+      }
+      #url {
+        font-size: 14px;
+        color: #6b7280;
+        padding-bottom: 50px;
+      }
+      .datos-grid {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .fila-dato {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #f3f4f6;
+      }
+      .etiqueta {
+        font-size: 13px;
+        font-weight: 600;
+        color: #9ca3af;
+      }
+      .valor {
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+        text-align: right;
+      }
+      .fila-bloque {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        text-align: left;
+        margin-top: 8px;
+        height: 120px;
+        width: 100%;
+      }
+    </style>
+
+    <div id="box">
+      <img
+        style="height: auto; max-height: 400px; width: auto; max-width: 400px"
+        src="https://th.bing.com/th/id/R.de8a0f82f1449b48f71828ede116ecd9?rik=gwf9F0ZL90b0tw&riu=http%3a%2f%2fpluspng.com%2fimg-png%2fpokemon-logo-png-pokemon-logo-text-png-1428-1390.png&ehk=xcPPKSYiaFwoVSTL9JMZq%2foHXfffz%2bbO4RjmbqQ5b6I%3d&risl=&pid=ImgRaw&r=0"
+        alt="POKEMON"
+      />
+      <br />
+      <br />
+      <input id="pokemonid" type="text" placeholder="ID POKEMON" />
+      <button id="btnBuscar">Buscar</button>
+    </div>
+    <br />
+
+    <div id="contenedor">
+      <img
+        id="fotopokemon"
+        src="https://www.pngitem.com/pimgs/b/641-6418660_ultraball-png.png"
+        alt="Pokémon"
+      />
+
+      <h2 id="nombre">POKEMÓN</h2>
+      <span id="id">#000</span>
+
+      <div class="datos-grid">
+        <div class="fila-dato">
+          <span class="etiqueta">PESO</span>
+          <span id="peso" class="valor">-- kg</span>
+        </div>
+
+        <div class="fila-dato">
+          <span class="etiqueta">ALTURA</span>
+          <span id="altura" class="valor">-- m</span>
+        </div>
+
+        <div class="fila-dato">
+          <span class="etiqueta">EXPERIENCIA</span>
+          <span id="experiencia" class="valor">--</span>
+        </div>
+
+        <div class="fila-dato">
+          <span class="etiqueta">TIPO</span>
+          <span id="tipo" class="valor">--</span>
+        </div>
+
+        <div class="fila-dato">
+          <span class="etiqueta">HABILIDADES</span>
+          <span id="habilidades" class="valor">--</span>
+        </div>
+
+        <div class="fila-bloque">
+          <span class="etiqueta">ESTADÍSTICAS</span>
+          <span id="estadisticas" class="valor" style="text-align: left"
+            >--</span
+          >
+        </div>
+        <span id="url">https://pokeapi.co/api/v2/pokemon/ditto</span>
+      </div>
+    </div>
+
+    <script>
+      const btnBuscar = document.getElementById("btnBuscar");
+      const pokemonid = document.getElementById("pokemonid");
+      const nombre = document.getElementById("nombre");
+      const id = document.getElementById("id");
+      const peso = document.getElementById("peso");
+      const altura = document.getElementById("altura");
+      const experiencia = document.getElementById("experiencia");
+      const tipo = document.getElementById("tipo");
+      const habilidades = document.getElementById("habilidades");
+      const estadisticas = document.getElementById("estadisticas");
+      const fotopokemon = document.getElementById("fotopokemon");
+      const url = document.getElementById("url");
+
+      btnBuscar.addEventListener("click", async () => {
+        const id = pokemonid.value;
+        if (id === "") {
+          alert("Por favor ingresa un ID de Pokémon");
+          return;
+        }
+
+        try {
+          const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${id}`,
+          );
+          if (!response.ok) {
+            throw new Error("Pokémon no encontrado");
+          }
+          const data = await response.json();
+          nombre.textContent = "Nombre: " + data.name;
+          url.textContent = "URL: " + "https://pokeapi.co/api/v2/pokemon/" + id;
+          fotopokemon.src = data.sprites.front_default;
+          peso.textContent = data.weight + " kg";
+          altura.textContent = data.height + " m";
+          experiencia.textContent = data.base_experience;
+          tipo.textContent = data.types.map((t) => t.type.name).join(", ");
+          habilidades.textContent = data.abilities
+            .map((a) => a.ability.name)
+            .join(", ");
+          estadisticas.textContent = data.stats
+            .map((s) => `${s.stat.name}: ${s.base_stat}`)
+            .join("\n");
+        } catch (error) {
+          alert(error.message);
+          nombre.textContent = "POKEMÓN";
+          url.textContent = "URL";
+          fotopokemon.src =
+            "https://www.pngitem.com/pimgs/b/641-6418660_ultraball-png.png";
+          peso.textContent = "-- kg";
+          altura.textContent = "-- m";
+          experiencia.textContent = "--";
+          tipo.textContent = "--";
+          habilidades.textContent = "--";
+          estadisticas.textContent = "--";
+          url.textContent = "--";
+        }
+      });
+    </script>
+  </body>
+</html>
